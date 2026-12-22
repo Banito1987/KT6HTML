@@ -1,0 +1,407 @@
+/* ===== БАЗА ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #777;
+    background: #fff;
+}
+
+a {
+    color: #777;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #33c1e8;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ===== КОНТЕЙНЕР (GRID) ===== */
+    .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+/* ===== HEADER ===== */
+.header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 22px;
+    color: #999;
+    letter-spacing: -1px;
+}
+
+.logo-mark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #33c1e8;
+    display: inline-block;
+    margin-bottom: 3%;
+}
+
+.search {
+    display: flex;
+    border: 1px solid #e0e0e0;
+}
+
+.search input {
+    border: none;
+    padding: 8px 12px;
+    width: 180px;
+    font-size: 12px;
+    outline: none;
+}
+
+.search button {
+    background: #33c1e8;
+    border: none;
+    color: #fff;
+    padding: 0 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+.nav {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    background: #f3f3f3;
+    margin-bottom: 30px;
+}
+
+.nav a {
+    text-align: center;
+    padding: 12px 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #777;
+    border-right: 1px solid #e5e5e5;
+}
+
+.nav a:last-child {
+    border-right: none;
+}
+
+.nav a.active {
+    background: #33c1e8;
+    color: #fff;
+}
+
+.nav a:hover:not(.active) {
+    background: #e8e8e8;
+}
+
+/* ===== HERO ===== */
+.hero {
+    background: #e5e5e5;
+    padding: 40px 30px;
+    margin-bottom: 20px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.hero h1 {
+    font-size: 36px;
+    font-weight: normal;
+    text-transform: uppercase;
+    color: #555;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    font-size: 14px;
+    color: #999;
+}
+
+/* ===== ПОЛОСА ВКЛАДОК (4 ШТ) ===== */
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 12px;
+    margin-bottom: 30px;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.tab .num {
+    background: #999;
+    color: #fff;
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.tab.active .num {
+    background: #33c1e8;
+}
+
+.tab.active span:last-child {
+    color: #33c1e8;
+}
+
+/* ===== БЛОКИ КОНТЕНТА ===== */
+.section-title {
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Синий квадратик слева */
+.section-title::before {
+    content: "";
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    background: #33c1e8;
+    flex-shrink: 0;
+    margin-bottom: 3px;
+}
+
+/* Диагональная штриховка справа от текста */
+.section-title::after {
+    content: "";
+    flex: 1;
+    height: 15px;     /* высота полосы штриховки */
+    margin-left: 1px;   /* отступ от текста до штриховки */
+    margin-bottom: 3px;
+    background: repeating-linear-gradient(
+        -45deg,    /* наклон: -45deg = /, 45deg = \ */
+        #ddd 0px,
+        #ddd 1px,      /* толщина штриха */
+        transparent 1.5px,
+        transparent 3px    /* расстояние между штрихами */
+    );
+}
+
+/* 2 колонки (About / CEO) */
+.row-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 35px;
+}
+
+.about-box,
+.ceo-box {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 15px;
+}
+
+.placeholder-img {
+    width: 120px;
+    height: 100px;
+    background: #e5e5e5;
+    border: 1px solid #d5d5d5;
+    outline: 1px solid #ffffff;
+    outline-offset: -3px;
+}
+
+.about-box p,
+.ceo-box p {
+    text-align: justify;
+    margin-bottom: 10px;
+}
+
+.ceo-box p {
+    font-style: italic;
+}
+
+.read-more {
+    display: inline-block;
+    font-weight: bold;
+    color: #555;
+    text-decoration: underline;
+}
+
+/* 3 колонки (Services / Teams / Support) */
+    .row-three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 35px;
+}
+
+.col p {
+    text-align: justify;
+    margin-bottom: 10px;
+}
+
+/* Teams list */
+.team-item {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.team-item .avatar {
+    width: 40px;
+    height: 40px;
+    background: #e5e5e5;
+    border: 1px solid #d5d5d5;
+    outline: 1px solid #ffffff;
+    outline-offset: -3px;
+}
+
+.team-item h4 {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 2px;
+}
+
+.team-item p {
+    font-size: 11px;
+    line-height: 1.3;
+    margin: 0;
+}
+
+/* ===== CLIENTS ===== */
+    .clients {
+    margin-bottom: 40px;
+}
+
+.clients-logos {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 20px;
+    align-items: center;
+    justify-items: center;
+    padding: 15px 0;
+}
+
+.client-logo {
+    width: 90px;
+    height: 60px;
+    background: #e5e5e5;
+    opacity: 0.7;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    font-size: 18px;
+    color: #bbb;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: #777;
+    color: #ccc;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1.5fr;
+    gap: 30px;
+    padding: 30px 40px;
+    margin-top: 20px;
+}
+
+.footer h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 12px;
+    font-weight: bold;
+    padding-bottom: 8px;    /* отступ от текста до линии */
+    border-bottom: 1px solid #999;  /* сама горизонтальная линия */
+}
+
+.footer a {
+    color: #ddd;
+}
+
+.footer a:hover {
+    color: #fff;
+}
+
+.footer .sitemap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+/* ===== СОЦСЕТИ ЧЕРЕЗ CSS BACKGROUND-IMAGE ===== */
+.socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.social-icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    text-decoration: none;
+}
+
+/* Изображения */
+.social-icon--tw {
+    background-image: url('img/twitter.png');
+}
+.social-icon--fb {
+    background-image: url('img/facebook.png');
+}
+.social-icon--gp {
+    background-image: url('img/google-plus.png');
+}
+.social-icon--v {
+    background-image: url('img/vimeo.png');
+}
+.social-icon--yt {
+    background-image: url('img/youtube.png');
+}
+.social-icon--rss {
+    background-image: url('img/rss.png');
+}
+
+.footer-logo {
+    text-align: right;
+    font-size: 20px;
+    color: #bbb;
+}
+
+.footer-logo small {
+    display: block;
+    font-size: 10px;
+    color: #999;
+    margin-top: 5px;
+}
